@@ -1,0 +1,58 @@
+# ==========================
+# Python
+# ==========================
+
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+.venv/
+venv/
+env/
+
+.pytest_cache/
+.mypy_cache/
+
+# ==========================
+# Logs
+# ==========================
+
+logs/
+*.log
+
+# ==========================
+# VS Code
+# ==========================
+
+.vscode/settings.json
+
+# ==========================
+# Temporary
+# ==========================
+
+10_Temp/
+
+# ==========================
+# Unity
+# ==========================
+
+02_Unity/Library/
+02_Unity/Temp/
+02_Unity/Obj/
+02_Unity/Logs/
+02_Unity/UserSettings/
+02_Unity/MemoryCaptures/
+
+# Build Output
+02_Unity/Build/
+02_Unity/Builds/
+
+# ==========================
+# OS
+# ==========================
+
+.DS_Store
+Thumbs.db
+desktop.ini
