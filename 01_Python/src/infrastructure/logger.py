@@ -1,39 +1,51 @@
+from __future__ import annotations
+
 import logging
-import os
+from pathlib import Path
 
 
 class Logger:
+    """
+    Centralized logger for the MCube application.
+    """
 
-    def __init__(self):
+    def __init__(self) -> None:
 
-        os.makedirs("logs", exist_ok=True)
+        log_directory = Path("logs")
+        log_directory.mkdir(exist_ok=True)
 
-        logging.basicConfig(
+        self._logger = logging.getLogger("MCube")
 
-            level=logging.INFO,
+        if self._logger.handlers:
+            return
 
-            format="%(asctime)s | %(levelname)s | %(message)s",
+        self._logger.setLevel(logging.INFO)
 
-            handlers=[
-
-                logging.FileHandler("logs/mcube.log"),
-
-                logging.StreamHandler()
-
-            ]
-
+        formatter = logging.Formatter(
+            "%(asctime)s | %(levelname)-8s | %(message)s"
         )
 
-        self.logger = logging.getLogger("MCube")
+        file_handler = logging.FileHandler(
+            log_directory / "mcube.log",
+            encoding="utf-8",
+        )
 
-    def info(self, message):
+        console_handler = logging.StreamHandler()
 
-        self.logger.info(message)
+        file_handler.setFormatter(formatter)
+        console_handler.setFormatter(formatter)
 
-    def warning(self, message):
+        self._logger.addHandler(file_handler)
+        self._logger.addHandler(console_handler)
 
-        self.logger.warning(message)
+    def info(self, message: str) -> None:
+        self._logger.info(message)
 
-    def error(self, message):
+    def warning(self, message: str) -> None:
+        self._logger.warning(message)
 
-        self.logger.error(message)
+    def error(self, message: str) -> None:
+        self._logger.error(message)
+
+    def critical(self, message: str) -> None:
+        self._logger.critical(message)

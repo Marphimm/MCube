@@ -20,25 +20,35 @@ class Application:
 
     def __init__(self):
 
+        self.logger = Logger()
+
         self.camera = None
         self.fps_counter = None
         self.mirror = DISPLAY_MIRROR
 
     def initialize(self):
 
+        self.logger.info("Initializing MCube...")
+
         self.camera = CameraManager()
+        self.logger.info("Camera initialized.")
+
         self.fps_counter = FPSCounter()
+
+        self.logger.info("Application initialized.")
 
     def run(self):
 
         self.initialize()
+
+        self.logger.info("Application started.")
 
         while True:
 
             success, frame = self.camera.read()
 
             if not success:
-                print("Camera read failed.")
+                self.logger.error("Camera read failed.")
                 break
 
             if not self.mirror:
@@ -72,6 +82,9 @@ class Application:
 
     def shutdown(self):
 
-        self.camera.release()
+        self.logger.info("Application shutdown.")
+
+        if self.camera is not None:
+            self.camera.release()
 
         cv2.destroyAllWindows()
